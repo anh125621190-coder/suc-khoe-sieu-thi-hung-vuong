@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sức khỏe siêu thị Hùng Vương</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#172c24;background:#eef4f0;--green:#176846;--muted:#50685e}*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:auto;padding:24px 16px 48px}header,.heading,.bar-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:3px 0;font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.05rem;margin:0 0 16px}small,.muted{color:var(--muted)}button,select{font:inherit;padding:8px 12px;border:1px solid #c4d8cc;border-radius:9px;color:var(--green);background:white}button{cursor:pointer}.hero,.panel{border-radius:17px;padding:20px;background:white;border:1px solid #dce8df;min-width:0}.hero{margin:18px 0;background:#174f39;color:white}.hero p{margin:6px 0}.hero h2{margin:0}.hero strong{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.kpi{grid-column:span 3}.half{grid-column:span 6}.full{grid-column:1/-1}.metric{color:var(--green);font-size:1.5rem;font-weight:750;margin:0 0 8px}.bar-row{margin:10px 0}.bar-row span:first-child{width:56px}.bar-row span:last-child{min-width:84px;text-align:right}progress{flex:1;min-width:90px;accent-color:#258958}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:right;border-bottom:1px solid #e4ede7}th:first-child,td:first-child{text-align:left}.table{overflow:auto}.charts{display:flex;gap:6px;padding:0;min-height:155px;list-style:none;align-items:end}.charts li{flex:1;text-align:center;font-size:.78rem;color:var(--muted)}.column{display:block;background:#419878;width:min(100%,42px);margin:0 auto 4px;border-radius:5px 5px 0 0}.selected .column{background:#14583b}@media(max-width:680px){.kpi{grid-column:span 6}.half{grid-column:1/-1}.panel{padding:14px}th,td{padding:8px}}@media print{body{background:white}button,select{display:none}main{padding:0}.hero{background:white;color:#174f39}.panel,.hero{break-inside:avoid}}
+</style></head><body><main>
+<header><div><small>BÁO CÁO VẬN HÀNH</small><h1>Sức khỏe siêu thị Hùng Vương</h1><small>Dữ liệu minh họa · Doanh thu chưa VAT</small></div><button type="button" id="print">In / Lưu PDF</button></header>
+<section class="hero"><div class="heading"><h2>Doanh thu trong ngày</h2><label>Ngày <select id="day" aria-label="Ngày báo cáo"></select></label></div><p><strong id="total"></strong></p><p id="result"></p></section>
+<div class="grid" id="dashboard">
+<section class="panel kpi"><h2>FMCG</h2><p class="metric" id="fmcg"></p></section>
+<section class="panel kpi"><h2>Fresh</h2><p class="metric" id="fresh"></p></section>
+<section class="panel kpi"><h2>Số bill</h2><p class="metric" id="bills"></p></section>
+<section class="panel kpi"><h2>Giá trị bình quân / bill</h2><p class="metric" id="basket"></p></section>
+<section class="panel half"><h2>Doanh thu 7 ngày</h2><ol class="charts" id="chart"></ol></section>
+<section class="panel half"><h2>Tiến độ mục tiêu theo ngành</h2><div id="goals"></div></section>
+<section class="panel full table"><h2>Doanh thu từng ngày</h2><table><thead><tr><th>Ngày</th><th>FMCG</th><th>Fresh</th><th>Tổng</th><th>Bill</th><th>Đạt mục tiêu</th></tr></thead><tbody id="rows"></tbody></table></section>
+</div></main><script>
+const records = [
+  {day:"02/12", fmcg:6800000, fresh:4200000, bills:168},
+  {day:"03/12", fmcg:7100000, fresh:4800000, bills:177},
+  {day:"04/12", fmcg:7400000, fresh:4500000, bills:181},
+  {day:"05/12", fmcg:7500000, fresh:5300000, bills:189},
+  {day:"06/12", fmcg:8100000, fresh:5700000, bills:208},
+  {day:"07/12", fmcg:7600000, fresh:4900000, bills:184},
+  {day:"08/12", fmcg:8200000, fresh:5400000, bills:198}
+];
+const goals = { fmcg: 10000000, fresh: 6000000 };
+const total = record => record.fmcg + record.fresh;
+const currency = new Intl.NumberFormat("vi-VN", {style:"currency",currency:"VND"});
+const ratio = new Intl.NumberFormat("vi-VN",{style:"percent", maximumFractionDigits:1});
+const integer = new Intl.NumberFormat("vi-VN");
+const byId = id => document.getElementById(id);
+const selector = byId("day");
+const target = total(goals);
+const money = value => currency.format(value);
+selector.innerHTML = records.map((record, i) => '<option value="' + i + '">' + record.day + '/2026</option>').join("");
+selector.value = records.length - 1;
+function render() {
+  const index = Number(selector.value);
+  const day = records[index];
+  const sales = total(day);
+  byId("total").textContent = money(sales);
+  byId("result").textContent = "Đạt " + ratio.format(sales / target) + " mục tiêu " + money(target);
+  byId("fmcg").textContent = money(day.fmcg);
+  byId("fresh").textContent = money(day.fresh);
+  byId("bills").textContent = integer.format(day.bills);
+  byId("basket").textContent = money(sales / day.bills);
+  const peak = Math.max(...records.map(total));
+  byId("chart").innerHTML = records.map((record, i) => '<li class="' + (i === index ? 'selected' : '') +
+    '"><span class="column" title="' + money(total(record)) + '" style="height:' + Math.round(total(record) / peak * 126) +
+    'px"></span>' + record.day.slice(0,2) + '</li>').join("");
+  byId("goals").innerHTML = [["fmcg","FMCG"],["fresh","Fresh"]].map(([key, label]) => {
+    const progress = day[key] / goals[key];
+    return '<div class="bar-row"><span>' + label + '</span><progress aria-label="' + label +
+      '" max="1" value="' + Math.min(progress, 1) + '"></progress><span>' + ratio.format(progress) + '</span></div>' +
+      '<small>Mục tiêu ' + money(goals[key]) + '</small>';
+  }).join("");
+  byId("rows").innerHTML = [...records].reverse().map(record => '<tr><td>' + record.day + '</td><td>' +
+    money(record.fmcg) + '</td><td>' + money(record.fresh) + '</td><td>' + money(total(record)) +
+    '</td><td>' + integer.format(record.bills) + '</td><td>' + ratio.format(total(record) / target) + '</td></tr>').join("");
+}
+selector.addEventListener("change", render);
+byId("print").addEventListener("click", () => window.print());
+render();
+</script></body></html>
