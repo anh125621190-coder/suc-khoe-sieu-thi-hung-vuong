@@ -7,53 +7,46 @@
 </style><style>
 main{max-width:1536px;padding:24px 16px 48px}header{margin-bottom:20px}.summary{grid-column:span 8;background:#fff;border-top:4px solid #158249}.tasks{grid-column:span 4;align-self:start}.summary,.tasks{padding:22px}.summary-inner{justify-content:space-between;flex-wrap:nowrap}.summary-inner>div:first-child{flex:1;min-width:0}.summary strong{font-size:clamp(1.8rem,5vw,4rem);line-height:1.15;color:#14241c}.summary progress{width:100%;height:15px;margin-top:7px}.circle{width:clamp(82px,13vw,166px)}.circle:before{width:78%;font-size:clamp(1rem,4vw,2rem)}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.mini-grid div,.tasks li{background:#f4f7f5;border:1px solid #e1ebe5;border-radius:13px;padding:12px}.mini-grid b{display:block;font-size:clamp(.95rem,2vw,1.35rem);margin-top:4px}.tasks ol{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:items}.tasks li{counter-increment:items;display:flex;gap:12px;align-items:flex-start}.tasks li:before{content:counter(items);background:#127f42;color:#fff;border-radius:9px;flex:0 0 28px;text-align:center;line-height:28px;font-weight:700}.summary .charts{min-height:180px}.summary .column{width:72%;max-width:76px;background:#a9ceb8}.summary .selected .column{background:#287f52}.trend{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f4eb;color:#176846;font-weight:700}.daily{grid-column:span 6}@media(max-width:800px){.summary,.tasks,.daily{grid-column:1/-1}}@media(max-width:460px){.summary,.tasks{padding:14px}.mini-grid{gap:5px}.mini-grid div{padding:7px}}
 </style></head><body><main>
-<header><div><small>BÁO CÁO VẬN HÀNH</small><h1>Sức khỏe siêu thị Hùng Vương</h1><small>Dữ liệu minh họa · Doanh thu chưa VAT</small></div><div class="header-actions"><span class="active-store">Hùng Vương</span><button type="button" id="print">In / Lưu PDF</button></div></header>
+<header><div><small>BÁO CÁO VẬN HÀNH</small><h1>Sức khỏe siêu thị Hùng Vương</h1><small><span id="sourceStatus">Đang đọc dữ liệu</span> · Doanh thu chưa VAT</small></div><div class="header-actions"><span class="active-store">Hùng Vương</span><button type="button" id="print">In / Lưu PDF</button><button type="button" id="png">Xuất ảnh PNG</button></div></header>
 <div class="grid" id="dashboard">
 <section class="panel summary"><h2 id="period">Doanh thu lũy kế tháng 12</h2>
 <div class="summary-inner"><div><strong id="month"></strong><p class="trend" id="monthTrend"></p><progress id="monthProgress" max="1" aria-label="Tiến độ mục tiêu tháng"></progress><p class="muted" id="monthTarget"></p></div><div class="circle" id="ring" role="img"></div></div>
 <div class="mini-grid"><div><small>Dự kiến cả tháng</small><b id="forecast"></b></div><div><small>Cần mỗi ngày</small><b id="needed"></b></div><div><small>Đang mỗi ngày</small><b id="pace"></b></div></div>
 <h2>Nhịp doanh thu từng ngày</h2><ol class="charts" id="paceChart" aria-label="Biểu đồ doanh thu"></ol></section>
-<aside class="panel tasks"><div class="heading"><h2>Việc cần làm</h2><small>6 mục</small></div><ol id="tasks"></ol></aside>
+<aside class="panel tasks"><div class="heading"><h2>Việc cần làm</h2></div><ol id="tasks"></ol></aside>
 <section class="panel kpi"><h2>Doanh thu TB / ngày</h2><p class="metric" id="average"></p></section>
-<section class="panel kpi"><h2>Online lũy kế</h2><p class="metric">Chưa có số</p></section>
+<section class="panel kpi"><h2>Online lũy kế</h2><p class="metric" id="online"></p></section>
 <section class="panel kpi"><h2>Lượt bill lũy kế</h2><p class="metric" id="bills"></p></section>
 <section class="panel kpi"><h2>Giá trị bill</h2><p class="metric" id="basket"></p></section>
 <section class="panel daily"><h2>Doanh thu trong ngày</h2><label>Ngày báo cáo <select id="day"></select></label><p class="metric" id="total"></p><p id="result"></p><p id="dailyTrend"></p><p>FMCG <b id="fmcg"></b> · Fresh <b id="fresh"></b></p></section>
 <section class="panel half"><h2>Tiến độ mục tiêu theo ngành</h2><div id="goals"></div></section>
 <section class="panel full"><h2>Doanh thu từng ngày so với cùng kỳ</h2><div class="chart-key"><span>Tháng 12</span><span>Cùng kỳ</span></div><ol class="charts" id="chart"></ol></section>
 <section class="panel full table"><h2>Doanh thu từng ngày</h2><table><thead><tr><th>Ngày</th><th>FMCG</th><th>Fresh</th><th>Tổng</th><th>Bill</th><th>Đạt mục tiêu</th></tr></thead><tbody id="rows"></tbody></table></section>
-<div class="section-title">Tổng quan vận hành</div>
-<section class="panel half"><h2>Kênh bán & Online</h2><p class="muted">Doanh thu theo kênh · tỷ trọng Online · chênh lệch cùng kỳ</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-<section class="panel half"><h2>Nhịp bán theo giờ</h2><p class="muted">Lượt bill theo giờ · giờ cao điểm</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-<section class="panel half"><h2>Cơ cấu ngành hàng Fresh</h2><p class="muted">Doanh thu theo nhóm hàng · tỷ trọng</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-<section class="panel half"><h2>Giá vốn & lợi nhuận</h2><p class="muted">Giá vốn · lợi nhuận gộp · biên lợi nhuận</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-<section class="panel half"><h2>Mất mát kiểm kê</h2><p class="muted">Giá trị chênh lệch · nhóm hàng · mã hàng</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-<section class="panel half"><h2>Hủy & giảm giá</h2><p class="muted">Số phiếu · giá trị · lý do · mặt hàng</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-<section class="panel half"><h2>Tồn kho</h2><p class="muted">Tổng tồn · mã tồn âm · hàng tồn lâu</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-<section class="panel half"><h2>Thi đua & chỉ tiêu</h2><p class="muted">Tiến độ chỉ tiêu theo nhóm và chương trình</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
-</div></main><script>
-const records = [
-  {day:"02/12", fmcg:6800000, fresh:4200000, bills:168},
-  {day:"03/12", fmcg:7100000, fresh:4800000, bills:177},
-  {day:"04/12", fmcg:7400000, fresh:4500000, bills:181},
-  {day:"05/12", fmcg:7500000, fresh:5300000, bills:189},
-  {day:"06/12", fmcg:8100000, fresh:5700000, bills:208},
-  {day:"07/12", fmcg:7600000, fresh:4900000, bills:184},
-  {day:"08/12", fmcg:8200000, fresh:5400000, bills:198}
-];
-const previous = [10500000,11300000,12100000,11900000,13200000,12800000,12600000];
-const monthlyGoal = 420000000;
-const goals = { fmcg: 10000000, fresh: 6000000 };
+<div class="section-title">Tổng quan vận hành</div><div class="full grid" id="operations"></div>
+</div></main><script type="application/json" id="demo-data">{"mode":"demo","year":2026,"updatedAt":null,"records":[{"day":"02/12","fmcg":6800000,"fresh":4200000,"bills":168},{"day":"03/12","fmcg":7100000,"fresh":4800000,"bills":177},{"day":"04/12","fmcg":7400000,"fresh":4500000,"bills":181},{"day":"05/12","fmcg":7500000,"fresh":5300000,"bills":189},{"day":"06/12","fmcg":8100000,"fresh":5700000,"bills":208},{"day":"07/12","fmcg":7600000,"fresh":4900000,"bills":184},{"day":"08/12","fmcg":8200000,"fresh":5400000,"bills":198}],"previous":[10500000,11300000,12100000,11900000,13200000,12800000,12600000],"monthlyGoal":420000000,"goals":{"fmcg":10000000,"fresh":6000000},"sections":[["Kênh bán & Online",["Kênh","Doanh thu","Tỷ trọng"],[["Tại cửa hàng",82400000,"94,2%"],["Online",5100000,"5,8%"]]],["Nhịp bán theo giờ",["Giờ","Bill trung bình"],[["07:00",12],["09:00",24],["11:00",31],["14:00",18],["17:00",35],["19:00",28]]],["Cơ cấu ngành hàng Fresh",["Nhóm","Doanh thu"],[["Rau củ",12000000],["Thịt",13400000],["Thủy sản",8200000]]],["Giá vốn & lợi nhuận",["Nhóm","Doanh thu","Giá vốn","Lãi gộp"],[["Rau củ",12000000,9500000,2500000],["Thịt",13400000,10900000,2500000],["Thủy sản",8200000,6900000,1300000]]],["Mất mát kiểm kê",["Nhóm","Số lượng lệch","Giá trị"],[["Rau củ",8,320000],["Thịt",3,260000]]],["Hủy & giảm giá",["Lý do","Số phiếu","Giá trị"],[["Cận hạn",6,180000],["Hư hỏng",4,130000]]],["Tồn kho",["Nhóm","Mã có tồn","Mã tồn âm"],[["FMCG",342,5],["Fresh",81,3]]],["Thi đua & chỉ tiêu",["Chỉ tiêu","Hoàn thành"],[["FMCG","82%"],["Fresh","90%"]]]]}</script><script>
+let feed = JSON.parse(document.getElementById("demo-data").textContent);
+let {records, previous, monthlyGoal, goals} = feed;
 const total = record => record.fmcg + record.fresh;
 const currency = new Intl.NumberFormat("vi-VN", {style:"currency",currency:"VND"});
 const ratio = new Intl.NumberFormat("vi-VN",{style:"percent", maximumFractionDigits:1});
 const integer = new Intl.NumberFormat("vi-VN");
 const byId = id => document.getElementById(id);
 const selector = byId("day");
-const target = total(goals);
+let target;
 const money = value => currency.format(value);
-selector.innerHTML = records.map((record, i) => '<option value="' + i + '">' + record.day + '/2026</option>').join("");
-selector.value = records.length - 1;
+function applyFeed(next) {
+  const selected = records[Number(selector.value)]?.day;
+  feed = next;
+  ({records, previous, monthlyGoal, goals} = next);
+  target = total(goals);
+  selector.replaceChildren(...records.map((record, i) => new Option(record.day + (next.year ? "/" + next.year : ""), i)));
+  const index = records.findIndex(record => record.day === selected);
+  selector.value = index < 0 ? records.length - 1 : index;
+  byId("sourceStatus").textContent = next.mode === "demo" ? "Dữ liệu minh họa" :
+    "Cập nhật " + new Date(next.updatedAt).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
+  render();
+  renderOperations();
+}
 function render() {
   const index = Number(selector.value);
   const day = records[index];
@@ -69,13 +62,13 @@ function render() {
   const progress = ratio.format(cumulative/monthlyGoal);
   const count = index + 1;
   const elapsed = Number(day.day.slice(0,2));
-  const remaining = 31 - elapsed;
+  const remaining = Math.max(0, (feed.daysInMonth ?? 31) - elapsed);
   const average = cumulative / count;
-  const needed = Math.max(0, monthlyGoal - cumulative) / remaining;
+  const needed = remaining ? Math.max(0, monthlyGoal - cumulative) / remaining : 0;
   const cumulativeBills = records.slice(0,count).reduce((sum, item) => sum + item.bills, 0);
   const million = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
   const compact = value => million.format(value / 1000000) + " triệu";
-  byId("period").textContent = "Doanh thu lũy kế 02–" + day.day;
+  byId("period").textContent = "Doanh thu lũy kế " + records[0].day + " – " + day.day;
   byId("month").textContent = compact(cumulative);
   byId("monthProgress").value = cumulative/monthlyGoal;
   byId("forecast").textContent = compact(cumulative + average*remaining);
@@ -84,7 +77,7 @@ function render() {
   byId("average").textContent = money(average);
   byId("bills").textContent = integer.format(cumulativeBills);
   byId("basket").textContent = money(cumulative / cumulativeBills);
-  const tasks = [
+  const tasks = feed.tasks ?? [
     "Cần " + compact(needed) + " mỗi ngày để đạt mục tiêu tháng. Bình quân hiện tại " + compact(average) + ".",
     "Theo dõi chênh lệch doanh thu so với cùng kỳ.",
     "Đối chiếu doanh thu online khi có dữ liệu.",
@@ -92,7 +85,7 @@ function render() {
     "Rà soát mặt hàng có chênh lệch kiểm kê.",
     "Kiểm tra các mặt hàng hủy hoặc giảm giá."
   ];
-  byId("tasks").innerHTML = tasks.map(task => "<li>" + task + "</li>").join("");
+  byId("tasks").replaceChildren(...tasks.map(task => element("li",task)));
   const pacePeak = Math.max(...records.slice(0,count).map(total));
   byId("paceChart").innerHTML = records.slice(0,count).map((record, i) => '<li class="' +
     (i === index ? 'selected' : '') + '"><b>' + million.format(total(record)/1000000) +
@@ -118,7 +111,91 @@ function render() {
     money(record.fmcg) + '</td><td>' + money(record.fresh) + '</td><td>' + money(total(record)) +
     '</td><td>' + integer.format(record.bills) + '</td><td>' + ratio.format(total(record) / target) + '</td></tr>').join("");
 }
+function element(tag,text) {
+  const item=document.createElement(tag);
+  item.textContent=text;
+  return item;
+}
+function renderOperations() {
+  const operations=byId("operations");
+  operations.replaceChildren();
+  for (const [title,columns,rows] of feed.sections ?? []) {
+    const panel=element("section","");
+    panel.className="panel half table";
+    panel.append(element("h2",title));
+    if (!rows.length) {
+      panel.append(element("p","Chưa có dữ liệu"));
+    } else {
+      const table=element("table","");
+      const header=table.createTHead().insertRow();
+      for (const col of columns) {
+        const th=element("th",col);
+        th.scope="col";
+        header.append(th);
+      }
+      const body=table.createTBody();
+      for (const row of rows) {
+        const tr=body.insertRow();
+        for (const cell of row) tr.insertCell().textContent=typeof cell==="number" ? integer.format(cell) : String(cell);
+      }
+      panel.append(table);
+    }
+    operations.append(panel);
+  }
+  const online = feed.online ?? (feed.mode==="demo" ? 5100000 : null);
+  byId("online").textContent=online == null ? "Chưa có số" : money(online);
+}
+async function refreshFeed() {
+  try {
+    const response=await fetch("data.json",{cache:"no-store"});
+    if (!response.ok) throw Error("Không đọc được dữ liệu");
+    const next=await response.json();
+    if (!Array.isArray(next.records) || !next.records.length || !next.records.every(record => typeof record.day === "string" && /^\d{2}\/\d{2}$/.test(record.day) && [record.fmcg,record.fresh,record.bills].every(value=>Number.isFinite(value) && value>=0)) || !Array.isArray(next.previous) ||
+        next.previous.length !== next.records.length || !next.goals || !(next.monthlyGoal > 0) ||
+        !["demo","live"].includes(next.mode) || next.mode==="live" && !Number.isFinite(Date.parse(next.updatedAt))) {
+      throw Error("Dữ liệu sai định dạng");
+    }
+    applyFeed(next);
+  } catch {
+    if (location.protocol !== "file:") byId("sourceStatus").textContent +=
+      byId("sourceStatus").textContent.includes("lần đọc") ? "" : " · lỗi lần đọc gần nhất";
+  }
+}
+byId("png").addEventListener("click", () => {
+  const lines = [
+    "Sức khỏe siêu thị Hùng Vương",
+    byId("sourceStatus").textContent,
+    byId("period").textContent + "   " + byId("month").textContent,
+    byId("monthTarget").textContent,
+    byId("monthTrend").textContent,
+    "Doanh thu trong ngày   " + byId("total").textContent,
+    byId("result").textContent,
+    "Việc cần làm",
+    ...Array.from(byId("tasks").children,item=>item.textContent),
+    ...Array.from(byId("operations").children,item=>item.querySelector("h2").textContent)
+  ];
+  const canvas=document.createElement("canvas");
+  canvas.width=1100;
+  canvas.height=68+lines.length*37;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#f4f6f5";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#14583b";
+  lines.forEach((line,i)=>{
+    ctx.font=i===0?"bold 34px Arial":"22px Arial";
+    ctx.fillText(line,32,52+i*37,1036);
+  });
+  canvas.toBlob(blob=>{
+    if (!blob) return;
+    const url=URL.createObjectURL(blob), a=element("a","");
+    a.href=url;a.download="suc-khoe-hung-vuong.png";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },"image/png");
+});
 selector.addEventListener("change", render);
 byId("print").addEventListener("click", () => window.print());
-render();
+applyFeed(feed);
+if (location.protocol !== "file:") {
+  refreshFeed();
+  setInterval(refreshFeed, 60 * 60 * 1000);
+}
 </script></body></html>
