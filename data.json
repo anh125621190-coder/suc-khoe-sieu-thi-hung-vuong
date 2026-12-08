@@ -1,245 +1,683 @@
 {
-  "mode": "demo",
-  "updatedAt": null,
-  "records": [
-    {
-      "day": "02/12",
-      "fmcg": 6800000,
-      "fresh": 4200000,
-      "bills": 168
-    },
-    {
-      "day": "03/12",
-      "fmcg": 7100000,
-      "fresh": 4800000,
-      "bills": 177
-    },
-    {
-      "day": "04/12",
-      "fmcg": 7400000,
-      "fresh": 4500000,
-      "bills": 181
-    },
-    {
-      "day": "05/12",
-      "fmcg": 7500000,
-      "fresh": 5300000,
-      "bills": 189
-    },
-    {
-      "day": "06/12",
-      "fmcg": 8100000,
-      "fresh": 5700000,
-      "bills": 208
-    },
-    {
-      "day": "07/12",
-      "fmcg": 7600000,
-      "fresh": 4900000,
-      "bills": 184
-    },
-    {
-      "day": "08/12",
-      "fmcg": 8200000,
-      "fresh": 5400000,
-      "bills": 198
-    }
-  ],
-  "previous": [
-    10500000,
-    11300000,
-    12100000,
-    11900000,
-    13200000,
-    12800000,
-    12600000
-  ],
-  "monthlyGoal": 420000000,
-  "goals": {
-    "fmcg": 10000000,
-    "fresh": 6000000
+  "capNhat": "2026-12-08 12:30",
+  "thang": "12/2026",
+  "homNay": 8,
+  "soNgayThang": 31,
+  "thiDua": {
+    "luc": "2026-12-08 12:30",
+    "conNgay": 24
   },
-  "sections": [
-    [
-      "Kênh bán & Online",
-      [
-        "Kênh",
-        "Doanh thu",
-        "Tỷ trọng"
+  "minhHoa": true,
+  "shops": {
+    "HV": {
+      "ten": "Siêu thị Hùng Vương",
+      "gon": "Hùng Vương",
+      "target": 4000000000,
+      "soNgayChot": 7,
+      "ngay": [
+        {
+          "d": 1,
+          "dt": 84000000,
+          "dtOn": 4000000,
+          "bill": 250,
+          "billOn": 20
+        },
+        {
+          "d": 2,
+          "dt": 90000000,
+          "dtOn": 4500000,
+          "bill": 263,
+          "billOn": 21
+        },
+        {
+          "d": 3,
+          "dt": 96000000,
+          "dtOn": 5000000,
+          "bill": 276,
+          "billOn": 22
+        },
+        {
+          "d": 4,
+          "dt": 90000000,
+          "dtOn": 5500000,
+          "bill": 289,
+          "billOn": 23
+        },
+        {
+          "d": 5,
+          "dt": 96000000,
+          "dtOn": 6000000,
+          "bill": 302,
+          "billOn": 24
+        },
+        {
+          "d": 6,
+          "dt": 102000000,
+          "dtOn": 6500000,
+          "bill": 315,
+          "billOn": 25
+        },
+        {
+          "d": 7,
+          "dt": 96000000,
+          "dtOn": 7000000,
+          "bill": 328,
+          "billOn": 26
+        }
       ],
-      [
-        [
-          "Tại cửa hàng",
-          82400000,
-          "94,2%"
-        ],
-        [
-          "Online",
-          5100000,
-          "5,8%"
-        ]
-      ]
-    ],
-    [
-      "Nhịp bán theo giờ",
-      [
-        "Giờ",
-        "Bill trung bình"
+      "cungKy": [
+        {
+          "d": 1,
+          "dt": 88000000,
+          "dtOn": 4000000,
+          "bill": 250,
+          "billOn": 20
+        },
+        {
+          "d": 2,
+          "dt": 94000000,
+          "dtOn": 4500000,
+          "bill": 263,
+          "billOn": 21
+        },
+        {
+          "d": 3,
+          "dt": 100000000,
+          "dtOn": 5000000,
+          "bill": 276,
+          "billOn": 22
+        },
+        {
+          "d": 4,
+          "dt": 94000000,
+          "dtOn": 5500000,
+          "bill": 289,
+          "billOn": 23
+        },
+        {
+          "d": 5,
+          "dt": 100000000,
+          "dtOn": 6000000,
+          "bill": 302,
+          "billOn": 24
+        },
+        {
+          "d": 6,
+          "dt": 106000000,
+          "dtOn": 6500000,
+          "bill": 315,
+          "billOn": 25
+        },
+        {
+          "d": 7,
+          "dt": 100000000,
+          "dtOn": 7000000,
+          "bill": 328,
+          "billOn": 26
+        }
       ],
-      [
-        [
-          "07:00",
-          12
-        ],
-        [
-          "09:00",
-          24
-        ],
-        [
-          "11:00",
-          31
-        ],
-        [
-          "14:00",
-          18
-        ],
-        [
-          "17:00",
-          35
-        ],
-        [
-          "19:00",
-          28
-        ]
-      ]
-    ],
-    [
-      "Cơ cấu ngành hàng Fresh",
-      [
-        "Nhóm",
-        "Doanh thu"
+      "lk": {
+        "dt": 654000000,
+        "dtOn": 38500000,
+        "bill": 2023
+      },
+      "lkCK": {
+        "dt": 682000000,
+        "dtOn": 38500000,
+        "bill": 2023
+      },
+      "homNayTam": null,
+      "duKien": 2896285714.2857146,
+      "canMoiNgay": 139416666.66666666,
+      "dangMoiNgay": 93428571.42857143,
+      "viec": [
+        "Theo dõi doanh thu so với mục tiêu ngày.",
+        "Kiểm tra các mã tồn âm.",
+        "Rà soát hàng cận hạn."
       ],
-      [
-        [
-          "Rau củ",
-          12000000
+      "theoGio": {
+        "bill": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          24,
+          32,
+          30,
+          37,
+          43,
+          39,
+          43,
+          46,
+          39,
+          40,
+          40,
+          30,
+          29,
+          27,
+          16,
+          0,
+          0
         ],
-        [
-          "Thịt",
-          13400000
+        "tien": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
-        [
-          "Thủy sản",
-          8200000
-        ]
-      ]
-    ],
-    [
-      "Giá vốn & lợi nhuận",
-      [
-        "Nhóm",
-        "Doanh thu",
-        "Giá vốn",
-        "Lãi gộp"
+        "soNgay": 7
+      },
+      "fresh": [
+        {
+          "nganh": "Rau củ",
+          "dt": 82000000
+        },
+        {
+          "nganh": "Thịt",
+          "dt": 105000000
+        },
+        {
+          "nganh": "Thủy sản",
+          "dt": 49000000
+        }
       ],
-      [
-        [
-          "Rau củ",
-          12000000,
-          9500000,
-          2500000
-        ],
-        [
-          "Thịt",
-          13400000,
-          10900000,
-          2500000
-        ],
-        [
-          "Thủy sản",
-          8200000,
-          6900000,
-          1300000
-        ]
-      ]
-    ],
-    [
-      "Mất mát kiểm kê",
-      [
-        "Nhóm",
-        "Số lượng lệch",
-        "Giá trị"
+      "giaVon": [
+        {
+          "nganh": "Rau củ",
+          "dt": 82000000,
+          "gv": 65000000,
+          "tiLe": 1.26,
+          "ln": 17000000,
+          "ln3": 15000000,
+          "chenh": 2000000,
+          "nhapHN": null,
+          "gvHN": null
+        },
+        {
+          "nganh": "Thịt",
+          "dt": 105000000,
+          "gv": 88000000,
+          "tiLe": 1.19,
+          "ln": 17000000,
+          "ln3": 16000000,
+          "chenh": 1000000,
+          "nhapHN": null,
+          "gvHN": null
+        }
       ],
-      [
-        [
-          "Rau củ",
-          8,
-          320000
+      "mmkk": {
+        "soDong": 24,
+        "tienMat": 3800000,
+        "tienDu": 900000,
+        "rong": -2900000,
+        "theoNganh": [
+          {
+            "ten": "Thịt",
+            "tien": -1900000
+          },
+          {
+            "ten": "Rau củ",
+            "tien": -1000000
+          }
         ],
-        [
-          "Thịt",
-          3,
-          260000
+        "topSP": [
+          {
+            "ten": "Thịt heo",
+            "sl": 9,
+            "tien": 1900000
+          },
+          {
+            "ten": "Cải xanh",
+            "sl": 12,
+            "tien": 420000
+          }
         ]
-      ]
-    ],
-    [
-      "Hủy & giảm giá",
-      [
-        "Lý do",
-        "Số phiếu",
-        "Giá trị"
+      },
+      "huyGG": {
+        "soPhieu": 14,
+        "slHuy": 33,
+        "slGG": 19,
+        "lyDo": [
+          {
+            "ten": "Cận hạn",
+            "phieu": 8
+          },
+          {
+            "ten": "Hư hỏng",
+            "phieu": 6
+          }
+        ],
+        "topHuy": [
+          {
+            "ten": "Bánh tươi",
+            "sl": 10
+          },
+          {
+            "ten": "Rau cải",
+            "sl": 8
+          }
+        ],
+        "topGG": [
+          {
+            "ten": "Sữa tươi",
+            "sl": 12
+          }
+        ]
+      },
+      "ton": {
+        "coTon": 284,
+        "soAm": 7,
+        "soHet": 21,
+        "topAm": [
+          {
+            "ten": "Sữa tươi",
+            "ton": -4
+          }
+        ],
+        "hetTheoNganh": [
+          {
+            "ten": "FMCG",
+            "ma": 16
+          },
+          {
+            "ten": "Fresh",
+            "ma": 5
+          }
+        ]
+      },
+      "thiDua": {
+        "ctDat": 1,
+        "nganh": [
+          {
+            "ten": "Rau củ",
+            "pt": 105,
+            "ghi": "Đạt mục tiêu",
+            "dat": true
+          },
+          {
+            "ten": "Thịt",
+            "pt": 88,
+            "ghi": "Cần tăng doanh thu",
+            "dat": false
+          }
+        ],
+        "nam": {
+          "hang": 8,
+          "tong": 30,
+          "topThuong": 10,
+          "mucTieu": "Top 10",
+          "tangTruong": 12,
+          "canTT": 10,
+          "ngNhap": 84,
+          "canNG": 85,
+          "lk": 18000000,
+          "tbNgay": 2571428.5714285714,
+          "duKien": 79000000,
+          "target": 75000000,
+          "conThieu": 57000000,
+          "canNgay": 2375000,
+          "mocTT": null,
+          "mocTop": null
+        }
+      }
+    },
+    "SHOP-2": {
+      "ten": "Siêu thị mẫu 2",
+      "gon": "Shop mẫu 2",
+      "target": 3000000000,
+      "soNgayChot": 7,
+      "ngay": [
+        {
+          "d": 1,
+          "dt": 64680000,
+          "dtOn": 3080000,
+          "bill": 193,
+          "billOn": 15
+        },
+        {
+          "d": 2,
+          "dt": 69300000,
+          "dtOn": 3465000,
+          "bill": 203,
+          "billOn": 16
+        },
+        {
+          "d": 3,
+          "dt": 73920000,
+          "dtOn": 3850000,
+          "bill": 213,
+          "billOn": 17
+        },
+        {
+          "d": 4,
+          "dt": 69300000,
+          "dtOn": 4235000,
+          "bill": 223,
+          "billOn": 18
+        },
+        {
+          "d": 5,
+          "dt": 73920000,
+          "dtOn": 4620000,
+          "bill": 233,
+          "billOn": 18
+        },
+        {
+          "d": 6,
+          "dt": 78540000,
+          "dtOn": 5005000,
+          "bill": 243,
+          "billOn": 19
+        },
+        {
+          "d": 7,
+          "dt": 73920000,
+          "dtOn": 5390000,
+          "bill": 253,
+          "billOn": 20
+        }
       ],
-      [
-        [
-          "Cận hạn",
-          6,
-          180000
-        ],
-        [
-          "Hư hỏng",
-          4,
-          130000
-        ]
-      ]
-    ],
-    [
-      "Tồn kho",
-      [
-        "Nhóm",
-        "Mã có tồn",
-        "Mã tồn âm"
+      "cungKy": [
+        {
+          "d": 1,
+          "dt": 67760000,
+          "dtOn": 3080000,
+          "bill": 193,
+          "billOn": 15
+        },
+        {
+          "d": 2,
+          "dt": 72380000,
+          "dtOn": 3465000,
+          "bill": 203,
+          "billOn": 16
+        },
+        {
+          "d": 3,
+          "dt": 77000000,
+          "dtOn": 3850000,
+          "bill": 213,
+          "billOn": 17
+        },
+        {
+          "d": 4,
+          "dt": 72380000,
+          "dtOn": 4235000,
+          "bill": 223,
+          "billOn": 18
+        },
+        {
+          "d": 5,
+          "dt": 77000000,
+          "dtOn": 4620000,
+          "bill": 233,
+          "billOn": 18
+        },
+        {
+          "d": 6,
+          "dt": 81620000,
+          "dtOn": 5005000,
+          "bill": 243,
+          "billOn": 19
+        },
+        {
+          "d": 7,
+          "dt": 77000000,
+          "dtOn": 5390000,
+          "bill": 253,
+          "billOn": 20
+        }
       ],
-      [
-        [
-          "FMCG",
-          342,
-          5
-        ],
-        [
-          "Fresh",
-          81,
-          3
-        ]
-      ]
-    ],
-    [
-      "Thi đua & chỉ tiêu",
-      [
-        "Chỉ tiêu",
-        "Hoàn thành"
+      "lk": {
+        "dt": 503580000,
+        "dtOn": 29645000,
+        "bill": 1561
+      },
+      "lkCK": {
+        "dt": 525140000,
+        "dtOn": 29645000,
+        "bill": 1561
+      },
+      "homNayTam": null,
+      "duKien": 2230140000,
+      "canMoiNgay": 104017500,
+      "dangMoiNgay": 71940000,
+      "viec": [
+        "Theo dõi doanh thu so với mục tiêu ngày.",
+        "Kiểm tra các mã tồn âm.",
+        "Rà soát hàng cận hạn."
       ],
-      [
-        [
-          "FMCG",
-          "82%"
+      "theoGio": {
+        "bill": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          18,
+          24,
+          23,
+          28,
+          33,
+          30,
+          33,
+          35,
+          30,
+          31,
+          31,
+          23,
+          22,
+          21,
+          12,
+          0,
+          0
         ],
-        [
-          "Fresh",
-          "90%"
+        "tien": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "soNgay": 7
+      },
+      "fresh": [
+        {
+          "nganh": "Rau củ",
+          "dt": 63140000
+        },
+        {
+          "nganh": "Thịt",
+          "dt": 80850000
+        },
+        {
+          "nganh": "Thủy sản",
+          "dt": 37730000
+        }
+      ],
+      "giaVon": [
+        {
+          "nganh": "Rau củ",
+          "dt": 63140000,
+          "gv": 50050000,
+          "tiLe": 1.26,
+          "ln": 13090000,
+          "ln3": 11550000,
+          "chenh": 1540000,
+          "nhapHN": null,
+          "gvHN": null
+        },
+        {
+          "nganh": "Thịt",
+          "dt": 80850000,
+          "gv": 67760000,
+          "tiLe": 1.19,
+          "ln": 13090000,
+          "ln3": 12320000,
+          "chenh": 770000,
+          "nhapHN": null,
+          "gvHN": null
+        }
+      ],
+      "mmkk": {
+        "soDong": 24,
+        "tienMat": 2926000,
+        "tienDu": 693000,
+        "rong": -2233000,
+        "theoNganh": [
+          {
+            "ten": "Thịt",
+            "tien": -1463000
+          },
+          {
+            "ten": "Rau củ",
+            "tien": -770000
+          }
+        ],
+        "topSP": [
+          {
+            "ten": "Thịt heo",
+            "sl": 9,
+            "tien": 1463000
+          },
+          {
+            "ten": "Cải xanh",
+            "sl": 12,
+            "tien": 323400
+          }
         ]
-      ]
-    ]
-  ],
-  "year": 2026
+      },
+      "huyGG": {
+        "soPhieu": 14,
+        "slHuy": 33,
+        "slGG": 19,
+        "lyDo": [
+          {
+            "ten": "Cận hạn",
+            "phieu": 8
+          },
+          {
+            "ten": "Hư hỏng",
+            "phieu": 6
+          }
+        ],
+        "topHuy": [
+          {
+            "ten": "Bánh tươi",
+            "sl": 10
+          },
+          {
+            "ten": "Rau cải",
+            "sl": 8
+          }
+        ],
+        "topGG": [
+          {
+            "ten": "Sữa tươi",
+            "sl": 12
+          }
+        ]
+      },
+      "ton": {
+        "coTon": 284,
+        "soAm": 7,
+        "soHet": 21,
+        "topAm": [
+          {
+            "ten": "Sữa tươi",
+            "ton": -4
+          }
+        ],
+        "hetTheoNganh": [
+          {
+            "ten": "FMCG",
+            "ma": 16
+          },
+          {
+            "ten": "Fresh",
+            "ma": 5
+          }
+        ]
+      },
+      "thiDua": {
+        "ctDat": 1,
+        "nganh": [
+          {
+            "ten": "Rau củ",
+            "pt": 105,
+            "ghi": "Đạt mục tiêu",
+            "dat": true
+          },
+          {
+            "ten": "Thịt",
+            "pt": 88,
+            "ghi": "Cần tăng doanh thu",
+            "dat": false
+          }
+        ],
+        "nam": {
+          "hang": 8,
+          "tong": 30,
+          "topThuong": 10,
+          "mucTieu": "Top 10",
+          "tangTruong": 12,
+          "canTT": 10,
+          "ngNhap": 84,
+          "canNG": 85,
+          "lk": 13860000,
+          "tbNgay": 1980000,
+          "duKien": 60830000,
+          "target": 57750000,
+          "conThieu": 43890000,
+          "canNgay": 1828750,
+          "mocTT": null,
+          "mocTop": null
+        }
+      }
+    }
+  }
 }
