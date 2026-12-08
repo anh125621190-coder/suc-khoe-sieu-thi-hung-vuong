@@ -4,19 +4,33 @@
 :root{font:16px system-ui,sans-serif;color:#172c24;background:#eef4f0;--green:#176846;--muted:#50685e}*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:auto;padding:24px 16px 48px}header,.heading,.bar-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:3px 0;font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.05rem;margin:0 0 16px}small,.muted{color:var(--muted)}button,select{font:inherit;padding:8px 12px;border:1px solid #c4d8cc;border-radius:9px;color:var(--green);background:white}button{cursor:pointer}.hero,.panel{border-radius:17px;padding:20px;background:white;border:1px solid #dce8df;min-width:0}.hero{margin:18px 0;background:#174f39;color:white}.hero p{margin:6px 0}.hero h2{margin:0}.hero strong{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.kpi{grid-column:span 3}.half{grid-column:span 6}.full{grid-column:1/-1}.metric{color:var(--green);font-size:1.5rem;font-weight:750;margin:0 0 8px}.bar-row{margin:10px 0}.bar-row span:first-child{width:56px}.bar-row span:last-child{min-width:84px;text-align:right}progress{flex:1;min-width:90px;accent-color:#258958}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:right;border-bottom:1px solid #e4ede7}th:first-child,td:first-child{text-align:left}.table{overflow:auto}.charts{display:flex;gap:6px;padding:0;min-height:155px;list-style:none;align-items:end}.charts li{flex:1;text-align:center;font-size:.78rem;color:var(--muted)}.column{display:block;background:#419878;width:min(100%,42px);margin:0 auto 4px;border-radius:5px 5px 0 0}.selected .column{background:#14583b}@media(max-width:680px){.kpi{grid-column:span 6}.half{grid-column:1/-1}.panel{padding:14px}th,td{padding:8px}}@media print{body{background:white}button,select{display:none}main{padding:0}.hero{background:white;color:#174f39}.panel,.hero{break-inside:avoid}}
 </style><style>
 :root{background:#f4f6f5;--green:#127f42;color:#14241c}main{max-width:1240px;padding-top:18px}header{margin-bottom:16px}header>div:first-child{border-left:5px solid #087b3d;padding-left:13px}h1{font-size:clamp(1.45rem,3vw,1.8rem)}header small:first-child{color:#127f42;font-weight:800;letter-spacing:.07em}.hero{display:none}.panel{border-radius:20px;box-shadow:0 8px 22px #163b2410;border-color:#e3eae5}.panel h2,.section-title{text-transform:uppercase;letter-spacing:.04em;font-size:.83rem;color:#405849}.panel h2:before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:#279963;margin-right:8px}.summary{grid-column:span 7;background:linear-gradient(120deg,#fff,#eef8f1)}.daily{grid-column:span 5}.panel .heading strong,.summary strong{font-size:1.85rem;color:#135b37}.summary-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.circle{width:115px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1e8b50 var(--angle),#deede4 0)}.circle:before{content:attr(data-label);background:white;border-radius:50%;width:88px;aspect-ratio:1;display:grid;place-items:center;color:#145f37;font-weight:800;font-size:1.2rem}.summary p,.daily p{margin:7px 0}.section-title{grid-column:1/-1;margin:6px 0 0;font-weight:850}.kpi{border-top:3px solid #459d6a}.chart-key{display:flex;gap:14px;flex-wrap:wrap}.chart-key span:before{content:"";display:inline-block;width:10px;height:10px;background:#419878;margin-right:5px;border-radius:2px}.chart-key span:last-child:before{background:#b9c8c0}.bar-pair{display:flex;align-items:end;justify-content:center;gap:3px}.bar-pair .column{margin:0 0 4px;width:40%}.column.previous{background:#b9c8c0}.charts{margin-bottom:0}.active-store{background:#127f42;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700} .header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.badge{background:#e5f3e9;color:#175b38;font-weight:750;padding:4px 8px;border-radius:6px}@media(max-width:680px){.summary,.daily{grid-column:1/-1}.summary-inner{gap:12px} .circle{width:90px}.circle:before{width:68px;font-size:1rem}}
+</style><style>
+main{max-width:1536px;padding:24px 16px 48px}header{margin-bottom:20px}.summary{grid-column:span 8;background:#fff;border-top:4px solid #158249}.tasks{grid-column:span 4;align-self:start}.summary,.tasks{padding:22px}.summary-inner{justify-content:space-between;flex-wrap:nowrap}.summary-inner>div:first-child{flex:1;min-width:0}.summary strong{font-size:clamp(1.8rem,5vw,4rem);line-height:1.15;color:#14241c}.summary progress{width:100%;height:15px;margin-top:7px}.circle{width:clamp(82px,13vw,166px)}.circle:before{width:78%;font-size:clamp(1rem,4vw,2rem)}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.mini-grid div,.tasks li{background:#f4f7f5;border:1px solid #e1ebe5;border-radius:13px;padding:12px}.mini-grid b{display:block;font-size:clamp(.95rem,2vw,1.35rem);margin-top:4px}.tasks ol{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:items}.tasks li{counter-increment:items;display:flex;gap:12px;align-items:flex-start}.tasks li:before{content:counter(items);background:#127f42;color:#fff;border-radius:9px;flex:0 0 28px;text-align:center;line-height:28px;font-weight:700}.summary .charts{min-height:180px}.summary .column{width:72%;max-width:76px;background:#a9ceb8}.summary .selected .column{background:#287f52}.trend{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f4eb;color:#176846;font-weight:700}.daily{grid-column:span 6}@media(max-width:800px){.summary,.tasks,.daily{grid-column:1/-1}}@media(max-width:460px){.summary,.tasks{padding:14px}.mini-grid{gap:5px}.mini-grid div{padding:7px}}
 </style></head><body><main>
 <header><div><small>BÁO CÁO VẬN HÀNH</small><h1>Sức khỏe siêu thị Hùng Vương</h1><small>Dữ liệu minh họa · Doanh thu chưa VAT</small></div><div class="header-actions"><span class="active-store">Hùng Vương</span><button type="button" id="print">In / Lưu PDF</button></div></header>
 <div class="grid" id="dashboard">
-<section class="panel summary"><h2>Tiến độ doanh thu tháng 12</h2><div class="summary-inner"><div class="circle" id="ring" role="img"></div><div><p>Lũy kế tới ngày đang xem</p><strong id="month"></strong><p class="muted" id="monthTarget"></p><p id="monthTrend"></p></div></div></section>
-<section class="panel daily"><h2>Doanh thu trong ngày</h2><label>Ngày báo cáo <select id="day"></select></label><p class="metric" id="total"></p><p id="result"></p><p id="dailyTrend"></p></section>
-<div class="section-title">Chỉ số kinh doanh</div>
-<section class="panel kpi"><h2>FMCG</h2><p class="metric" id="fmcg"></p></section>
-<section class="panel kpi"><h2>Fresh</h2><p class="metric" id="fresh"></p></section>
-<section class="panel kpi"><h2>Số bill</h2><p class="metric" id="bills"></p></section>
-<section class="panel kpi"><h2>Giá trị bình quân / bill</h2><p class="metric" id="basket"></p></section>
-<section class="panel half"><h2>Doanh thu từng ngày so với cùng kỳ</h2><div class="chart-key"><span>Tháng 12</span><span>Cùng kỳ</span></div><ol class="charts" id="chart"></ol></section>
+<section class="panel summary"><h2 id="period">Doanh thu lũy kế tháng 12</h2>
+<div class="summary-inner"><div><strong id="month"></strong><p class="trend" id="monthTrend"></p><progress id="monthProgress" max="1" aria-label="Tiến độ mục tiêu tháng"></progress><p class="muted" id="monthTarget"></p></div><div class="circle" id="ring" role="img"></div></div>
+<div class="mini-grid"><div><small>Dự kiến cả tháng</small><b id="forecast"></b></div><div><small>Cần mỗi ngày</small><b id="needed"></b></div><div><small>Đang mỗi ngày</small><b id="pace"></b></div></div>
+<h2>Nhịp doanh thu từng ngày</h2><ol class="charts" id="paceChart" aria-label="Biểu đồ doanh thu"></ol></section>
+<aside class="panel tasks"><div class="heading"><h2>Việc cần làm</h2><small>6 mục</small></div><ol id="tasks"></ol></aside>
+<section class="panel kpi"><h2>Doanh thu TB / ngày</h2><p class="metric" id="average"></p></section>
+<section class="panel kpi"><h2>Online lũy kế</h2><p class="metric">Chưa có số</p></section>
+<section class="panel kpi"><h2>Lượt bill lũy kế</h2><p class="metric" id="bills"></p></section>
+<section class="panel kpi"><h2>Giá trị bill</h2><p class="metric" id="basket"></p></section>
+<section class="panel daily"><h2>Doanh thu trong ngày</h2><label>Ngày báo cáo <select id="day"></select></label><p class="metric" id="total"></p><p id="result"></p><p id="dailyTrend"></p><p>FMCG <b id="fmcg"></b> · Fresh <b id="fresh"></b></p></section>
 <section class="panel half"><h2>Tiến độ mục tiêu theo ngành</h2><div id="goals"></div></section>
+<section class="panel full"><h2>Doanh thu từng ngày so với cùng kỳ</h2><div class="chart-key"><span>Tháng 12</span><span>Cùng kỳ</span></div><ol class="charts" id="chart"></ol></section>
 <section class="panel full table"><h2>Doanh thu từng ngày</h2><table><thead><tr><th>Ngày</th><th>FMCG</th><th>Fresh</th><th>Tổng</th><th>Bill</th><th>Đạt mục tiêu</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div class="section-title">Tổng quan vận hành</div>
+<section class="panel half"><h2>Kênh bán & Online</h2><p class="muted">Doanh thu theo kênh · tỷ trọng Online · chênh lệch cùng kỳ</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
+<section class="panel half"><h2>Nhịp bán theo giờ</h2><p class="muted">Lượt bill theo giờ · giờ cao điểm</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
+<section class="panel half"><h2>Cơ cấu ngành hàng Fresh</h2><p class="muted">Doanh thu theo nhóm hàng · tỷ trọng</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
+<section class="panel half"><h2>Giá vốn & lợi nhuận</h2><p class="muted">Giá vốn · lợi nhuận gộp · biên lợi nhuận</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
+<section class="panel half"><h2>Mất mát kiểm kê</h2><p class="muted">Giá trị chênh lệch · nhóm hàng · mã hàng</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
+<section class="panel half"><h2>Hủy & giảm giá</h2><p class="muted">Số phiếu · giá trị · lý do · mặt hàng</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
+<section class="panel half"><h2>Tồn kho</h2><p class="muted">Tổng tồn · mã tồn âm · hàng tồn lâu</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
+<section class="panel half"><h2>Thi đua & chỉ tiêu</h2><p class="muted">Tiến độ chỉ tiêu theo nhóm và chương trình</p><p><span class="badge">Chưa có dữ liệu Hùng Vương</span></p></section>
 </div></main><script>
 const records = [
   {day:"02/12", fmcg:6800000, fresh:4200000, bills:168},
@@ -53,8 +67,38 @@ function render() {
   const cumulative = records.slice(0,index+1).reduce((sum, item) => sum + total(item), 0);
   const previousCumulative = previous.slice(0,index+1).reduce((sum, amount) => sum + amount, 0);
   const progress = ratio.format(cumulative/monthlyGoal);
-  byId("month").textContent = money(cumulative);
-  byId("monthTarget").textContent = "Mục tiêu tháng " + money(monthlyGoal);
+  const count = index + 1;
+  const elapsed = Number(day.day.slice(0,2));
+  const remaining = 31 - elapsed;
+  const average = cumulative / count;
+  const needed = Math.max(0, monthlyGoal - cumulative) / remaining;
+  const cumulativeBills = records.slice(0,count).reduce((sum, item) => sum + item.bills, 0);
+  const million = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+  const compact = value => million.format(value / 1000000) + " triệu";
+  byId("period").textContent = "Doanh thu lũy kế 02–" + day.day;
+  byId("month").textContent = compact(cumulative);
+  byId("monthProgress").value = cumulative/monthlyGoal;
+  byId("forecast").textContent = compact(cumulative + average*remaining);
+  byId("needed").textContent = compact(needed);
+  byId("pace").textContent = compact(average);
+  byId("average").textContent = money(average);
+  byId("bills").textContent = integer.format(cumulativeBills);
+  byId("basket").textContent = money(cumulative / cumulativeBills);
+  const tasks = [
+    "Cần " + compact(needed) + " mỗi ngày để đạt mục tiêu tháng. Bình quân hiện tại " + compact(average) + ".",
+    "Theo dõi chênh lệch doanh thu so với cùng kỳ.",
+    "Đối chiếu doanh thu online khi có dữ liệu.",
+    "Kiểm tra tồn âm và các mã cần điều chỉnh.",
+    "Rà soát mặt hàng có chênh lệch kiểm kê.",
+    "Kiểm tra các mặt hàng hủy hoặc giảm giá."
+  ];
+  byId("tasks").innerHTML = tasks.map(task => "<li>" + task + "</li>").join("");
+  const pacePeak = Math.max(...records.slice(0,count).map(total));
+  byId("paceChart").innerHTML = records.slice(0,count).map((record, i) => '<li class="' +
+    (i === index ? 'selected' : '') + '"><b>' + million.format(total(record)/1000000) +
+    '</b><span class="column" style="height:' + Math.round(total(record)/pacePeak*125) +
+    'px"></span>' + record.day.slice(0,2) + '</li>').join("");
+  byId("monthTarget").textContent = "Mục tiêu tháng " + money(monthlyGoal) + " · Đạt " + progress;
   byId("monthTrend").textContent = "So cùng kỳ " + ratio.format(cumulative/previousCumulative-1);
   byId("dailyTrend").textContent = "So cùng kỳ " + ratio.format(sales/previous[index]-1);
   byId("ring").setAttribute("data-label", progress);
