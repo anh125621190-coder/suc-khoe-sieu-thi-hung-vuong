@@ -2,15 +2,19 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sức khỏe siêu thị Hùng Vương</title>
 <style>
 :root{font:16px system-ui,sans-serif;color:#172c24;background:#eef4f0;--green:#176846;--muted:#50685e}*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:auto;padding:24px 16px 48px}header,.heading,.bar-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:3px 0;font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.05rem;margin:0 0 16px}small,.muted{color:var(--muted)}button,select{font:inherit;padding:8px 12px;border:1px solid #c4d8cc;border-radius:9px;color:var(--green);background:white}button{cursor:pointer}.hero,.panel{border-radius:17px;padding:20px;background:white;border:1px solid #dce8df;min-width:0}.hero{margin:18px 0;background:#174f39;color:white}.hero p{margin:6px 0}.hero h2{margin:0}.hero strong{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.kpi{grid-column:span 3}.half{grid-column:span 6}.full{grid-column:1/-1}.metric{color:var(--green);font-size:1.5rem;font-weight:750;margin:0 0 8px}.bar-row{margin:10px 0}.bar-row span:first-child{width:56px}.bar-row span:last-child{min-width:84px;text-align:right}progress{flex:1;min-width:90px;accent-color:#258958}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:right;border-bottom:1px solid #e4ede7}th:first-child,td:first-child{text-align:left}.table{overflow:auto}.charts{display:flex;gap:6px;padding:0;min-height:155px;list-style:none;align-items:end}.charts li{flex:1;text-align:center;font-size:.78rem;color:var(--muted)}.column{display:block;background:#419878;width:min(100%,42px);margin:0 auto 4px;border-radius:5px 5px 0 0}.selected .column{background:#14583b}@media(max-width:680px){.kpi{grid-column:span 6}.half{grid-column:1/-1}.panel{padding:14px}th,td{padding:8px}}@media print{body{background:white}button,select{display:none}main{padding:0}.hero{background:white;color:#174f39}.panel,.hero{break-inside:avoid}}
+</style><style>
+:root{background:#f4f6f5;--green:#127f42;color:#14241c}main{max-width:1240px;padding-top:18px}header{margin-bottom:16px}header>div:first-child{border-left:5px solid #087b3d;padding-left:13px}h1{font-size:clamp(1.45rem,3vw,1.8rem)}header small:first-child{color:#127f42;font-weight:800;letter-spacing:.07em}.hero{display:none}.panel{border-radius:20px;box-shadow:0 8px 22px #163b2410;border-color:#e3eae5}.panel h2,.section-title{text-transform:uppercase;letter-spacing:.04em;font-size:.83rem;color:#405849}.panel h2:before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:#279963;margin-right:8px}.summary{grid-column:span 7;background:linear-gradient(120deg,#fff,#eef8f1)}.daily{grid-column:span 5}.panel .heading strong,.summary strong{font-size:1.85rem;color:#135b37}.summary-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.circle{width:115px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1e8b50 var(--angle),#deede4 0)}.circle:before{content:attr(data-label);background:white;border-radius:50%;width:88px;aspect-ratio:1;display:grid;place-items:center;color:#145f37;font-weight:800;font-size:1.2rem}.summary p,.daily p{margin:7px 0}.section-title{grid-column:1/-1;margin:6px 0 0;font-weight:850}.kpi{border-top:3px solid #459d6a}.chart-key{display:flex;gap:14px;flex-wrap:wrap}.chart-key span:before{content:"";display:inline-block;width:10px;height:10px;background:#419878;margin-right:5px;border-radius:2px}.chart-key span:last-child:before{background:#b9c8c0}.bar-pair{display:flex;align-items:end;justify-content:center;gap:3px}.bar-pair .column{margin:0 0 4px;width:40%}.column.previous{background:#b9c8c0}.charts{margin-bottom:0}.active-store{background:#127f42;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700} .header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.badge{background:#e5f3e9;color:#175b38;font-weight:750;padding:4px 8px;border-radius:6px}@media(max-width:680px){.summary,.daily{grid-column:1/-1}.summary-inner{gap:12px} .circle{width:90px}.circle:before{width:68px;font-size:1rem}}
 </style></head><body><main>
-<header><div><small>BÁO CÁO VẬN HÀNH</small><h1>Sức khỏe siêu thị Hùng Vương</h1><small>Dữ liệu minh họa · Doanh thu chưa VAT</small></div><button type="button" id="print">In / Lưu PDF</button></header>
-<section class="hero"><div class="heading"><h2>Doanh thu trong ngày</h2><label>Ngày <select id="day" aria-label="Ngày báo cáo"></select></label></div><p><strong id="total"></strong></p><p id="result"></p></section>
+<header><div><small>BÁO CÁO VẬN HÀNH</small><h1>Sức khỏe siêu thị Hùng Vương</h1><small>Dữ liệu minh họa · Doanh thu chưa VAT</small></div><div class="header-actions"><span class="active-store">Hùng Vương</span><button type="button" id="print">In / Lưu PDF</button></div></header>
 <div class="grid" id="dashboard">
+<section class="panel summary"><h2>Tiến độ doanh thu tháng 12</h2><div class="summary-inner"><div class="circle" id="ring" role="img"></div><div><p>Lũy kế tới ngày đang xem</p><strong id="month"></strong><p class="muted" id="monthTarget"></p><p id="monthTrend"></p></div></div></section>
+<section class="panel daily"><h2>Doanh thu trong ngày</h2><label>Ngày báo cáo <select id="day"></select></label><p class="metric" id="total"></p><p id="result"></p><p id="dailyTrend"></p></section>
+<div class="section-title">Chỉ số kinh doanh</div>
 <section class="panel kpi"><h2>FMCG</h2><p class="metric" id="fmcg"></p></section>
 <section class="panel kpi"><h2>Fresh</h2><p class="metric" id="fresh"></p></section>
 <section class="panel kpi"><h2>Số bill</h2><p class="metric" id="bills"></p></section>
 <section class="panel kpi"><h2>Giá trị bình quân / bill</h2><p class="metric" id="basket"></p></section>
-<section class="panel half"><h2>Doanh thu 7 ngày</h2><ol class="charts" id="chart"></ol></section>
+<section class="panel half"><h2>Doanh thu từng ngày so với cùng kỳ</h2><div class="chart-key"><span>Tháng 12</span><span>Cùng kỳ</span></div><ol class="charts" id="chart"></ol></section>
 <section class="panel half"><h2>Tiến độ mục tiêu theo ngành</h2><div id="goals"></div></section>
 <section class="panel full table"><h2>Doanh thu từng ngày</h2><table><thead><tr><th>Ngày</th><th>FMCG</th><th>Fresh</th><th>Tổng</th><th>Bill</th><th>Đạt mục tiêu</th></tr></thead><tbody id="rows"></tbody></table></section>
 </div></main><script>
@@ -23,6 +27,8 @@ const records = [
   {day:"07/12", fmcg:7600000, fresh:4900000, bills:184},
   {day:"08/12", fmcg:8200000, fresh:5400000, bills:198}
 ];
+const previous = [10500000,11300000,12100000,11900000,13200000,12800000,12600000];
+const monthlyGoal = 420000000;
 const goals = { fmcg: 10000000, fresh: 6000000 };
 const total = record => record.fmcg + record.fresh;
 const currency = new Intl.NumberFormat("vi-VN", {style:"currency",currency:"VND"});
@@ -44,10 +50,20 @@ function render() {
   byId("fresh").textContent = money(day.fresh);
   byId("bills").textContent = integer.format(day.bills);
   byId("basket").textContent = money(sales / day.bills);
-  const peak = Math.max(...records.map(total));
+  const cumulative = records.slice(0,index+1).reduce((sum, item) => sum + total(item), 0);
+  const previousCumulative = previous.slice(0,index+1).reduce((sum, amount) => sum + amount, 0);
+  const progress = ratio.format(cumulative/monthlyGoal);
+  byId("month").textContent = money(cumulative);
+  byId("monthTarget").textContent = "Mục tiêu tháng " + money(monthlyGoal);
+  byId("monthTrend").textContent = "So cùng kỳ " + ratio.format(cumulative/previousCumulative-1);
+  byId("dailyTrend").textContent = "So cùng kỳ " + ratio.format(sales/previous[index]-1);
+  byId("ring").setAttribute("data-label", progress);
+  byId("ring").setAttribute("aria-label", "Hoàn thành " + progress + " mục tiêu tháng");
+  byId("ring").style.setProperty("--angle", Math.min(cumulative/monthlyGoal,1)*360 + "deg");
+  const peak = Math.max(...records.map(total), ...previous);
   byId("chart").innerHTML = records.map((record, i) => '<li class="' + (i === index ? 'selected' : '') +
-    '"><span class="column" title="' + money(total(record)) + '" style="height:' + Math.round(total(record) / peak * 126) +
-    'px"></span>' + record.day.slice(0,2) + '</li>').join("");
+    '"><div class="bar-pair"><span class="column" title="' + money(total(record)) + '" style="height:' + Math.round(total(record) / peak * 126) +
+    'px"></span><span class="column previous" title="Cùng kỳ ' + money(previous[i]) + '" style="height:' + Math.round(previous[i]/peak*126) + 'px"></span></div>' + record.day.slice(0,2) + '</li>').join("");
   byId("goals").innerHTML = [["fmcg","FMCG"],["fresh","Fresh"]].map(([key, label]) => {
     const progress = day[key] / goals[key];
     return '<div class="bar-row"><span>' + label + '</span><progress aria-label="' + label +
