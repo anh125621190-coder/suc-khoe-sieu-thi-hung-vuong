@@ -127,7 +127,7 @@ function render(){
   $("title").textContent=(selected==="all"?"":selected+" · ")+shop.ten;
   const match=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(data.capNhat);
   $("stamp").textContent=(match?"Cập nhật "+match[4]+" · "+match[3]+"/"+match[2]:"")+" · lũy kế tới hết "+dateEnd(shop)+(data.minhHoa?" · Dữ liệu minh họa":"");
-  $("tabs").innerHTML=[...shops.map(([key,v])=>[key,v.gon??v.ten]),["all","Cả 2 shop"]].map(([key,label],i)=>'<button role="tab" id="tab-'+i+'" aria-controls="report" aria-selected="'+(key===selected)+'" data-shop="'+h(key)+'">'+h(label)+'</button>').join("");
+  $("tabs").innerHTML=[...shops.map(([key,v])=>[key,v.gon??v.ten]),...(shops.length===2?[["all","Cả 2 shop"]]:[])].map(([key,label],i)=>'<button role="tab" id="tab-'+i+'" aria-controls="report" aria-selected="'+(key===selected)+'" data-shop="'+h(key)+'">'+h(label)+'</button>').join("");
   $("report").setAttribute("aria-labelledby",$("tabs").querySelector('[aria-selected="true"]').id);
   $("report").innerHTML=makeParts(shop,sources).map((body,i)=>'<section class="part" data-part="'+i+'">'+(body?(i?'<h2 class="label">'+h(names[i])+'</h2>':'')+body:'')+'</section>').join("");
   $("export").disabled=false;
@@ -165,9 +165,9 @@ async function load(){
   try{
     const res=await fetch("data.json",{cache:"no-store"});if(!res.ok)throw Error("Không đọc được data.json.");
     const next=await res.json(),keys=Object.keys(next.shops??{});
-    if(keys.length!==2||keys.includes("all")||!/^\d{2}\/\d{4}$/.test(next.thang)||typeof next.capNhat!=="string"||
-       keys.some(key=>typeof next.shops[key]?.ten!=="string"))throw Error("Kiểm tra lại cấu trúc và hai mã shop trong data.json.");
-    data=next;if(!keys.includes(selected)&&selected!=="all")selected=keys[0];
+    if(keys.length<1||keys.length>2||keys.includes("all")||!/^\d{2}\/\d{4}$/.test(next.thang)||typeof next.capNhat!=="string"||
+       keys.some(key=>typeof next.shops[key]?.ten!=="string"))throw Error("Kiểm tra lại cấu trúc và mã shop trong data.json.");
+    data=next;if(!keys.includes(selected)&&!(selected==="all"&&keys.length===2))selected=keys[0];
     render();
     if($("notice").textContent==="Không đọc được data.json.")$("notice").textContent="";
   }catch(error){if(!data)$("title").textContent="Chưa tải được dữ liệu";$("notice").textContent=error.message}
